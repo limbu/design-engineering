@@ -1,0 +1,85 @@
+:root {
+    --color-bg: oklch(98% 0.01 250);
+    --color-surface: white;
+    --color-text: oklch(25% 0.02 250);
+    --color-primary: oklch(55% 0.15 200);
+    --radius: 8px;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --font-size-h1: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+    color: var(--color-primary);
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: var(--space-m);
+}
+
+.cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+}
+
+.card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    padding: var(--space-l);
+    box-shadow: 0 1px 3px oklch(0% 0 0 / 0.1);
+}
+
+.btn {
+    font: inherit;
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius);
+    border: 1px solid currentColor;
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: transparent;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: oklch(10% 0.01 250);
+        --color-surface: oklch(18% 0.02 250);
+        --color-text: oklch(90% 0.02 250);
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-m);
+}
