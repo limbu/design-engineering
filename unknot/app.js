@@ -632,7 +632,7 @@ function breathe() {
   const parts = [
     ["Breathe in", 4, 1],
     ["Breathe out", 6, 0.5],
-    ["Breathe in", 4, 0.65],
+    ["Breathe in", 4, 0.5],
     ["Breathe out", 6, 0.05],
   ];
   let i = 0;

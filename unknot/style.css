@@ -381,7 +381,6 @@ audio {
 .eased {
   --bg: #b5dbd2;
 }
-.tense,
 .eased {
   transition: background-color 3s;
 }
