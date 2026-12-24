@@ -375,8 +375,36 @@ audio {
 .intro > header {
   display: none;
 }
+.tense {
+  --bg: #f0bdb6;
+}
+.eased {
+  --bg: #b5dbd2;
+}
+.tense,
+.eased {
+  transition: background-color 3s;
+}
+/* Colours the strip behind the clock, so scrolled text doesn't show there */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: inherit;
+}
+.intro > main {
+  padding-bottom: 0;
+}
 .introPage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   max-width: 560px;
+  min-height: calc(
+    100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
   margin: auto;
 }
 .introTop {
@@ -387,19 +415,69 @@ audio {
 .introPage h1:focus {
   outline: none;
 }
-.introPage .go {
-  min-width: 180px;
+.introPage ul {
+  margin: 0;
 }
-.introPage .go:disabled {
-  opacity: 0.45;
+.introActions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 0 20px;
+  background: var(--bg);
+}
+.introActions button {
+  width: 100%;
+  text-align: center;
+}
+.introActions .go:disabled {
+  background: var(--line);
+  color: var(--ink);
   cursor: default;
 }
 .introBody svg {
   display: block;
   width: 100%;
-  max-height: 40vh;
+  max-height: 40dvh;
 }
 .choices {
   display: grid;
   gap: 10px;
+}
+.choices .opt {
+  position: relative;
+  padding-right: 52px;
+}
+.choices .opt[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: calc(50% - 11px);
+  width: 8px;
+  height: 15px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.planList {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.planList > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.planList dt {
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.planList dd {
+  margin: 4px 0 0;
+  color: var(--soft);
+}
+.tense .introActions,
+.eased .introActions {
+  background: none;
 }

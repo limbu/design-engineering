@@ -510,13 +510,29 @@ function safeView() {
 
 /* ---------- first-time intro ---------- */
 // A taste of the app first (two slow breaths), then only questions that change something.
-const STEPS = ["welcome", "breathe", "spot", "tools", "when", "check", "ready"];
+const STEPS = ["breathe", "spot", "tools", "when", "check", "ready"];
 const WHEN = {
   shower: "After a shower",
   work: "After work or driving",
   bed: "Before bed",
   sore: "Only when it’s sore",
 };
+// Which tool suits each spot, best first, and why.
+const BEST = {
+  top: ["hand", "ball", "gun", "house"],
+  between: ["ball", "house", "gun", "hand"],
+  under: ["ball", "house", "hand", "gun"],
+};
+const WHY_TOOL = {
+  hand: "You can feel exactly how firm it is.",
+  ball: "You can lean in without tiring your hands.",
+  gun: "It needs very little effort. Let it rest there, no pushing.",
+  house: "It reaches places your hands can’t.",
+  "between-hand":
+    "Your fingers reach the top of this spot. A ball in a sock gets lower.",
+  "under-gun": "Keep it very light here, as your ribs are close.",
+};
+const bestTools = () => BEST[S.spot].filter((k) => intro.tools.includes(k));
 let setup = store.get("setup", null); // null until the intro is finished or skipped
 let intro = { step: 0, tools: ["ball"], when: null, breath: null };
 let breathTimer = null;
@@ -528,56 +544,56 @@ if (setup) {
 
 function introView() {
   const name = STEPS[intro.step];
+  // The main button always sits at the bottom, in easy reach of a thumb.
+  const actions = (html) => `<div class="introActions">${html}</div>`;
   const next = (label = "Next", off = false) =>
-    `<div><button class="go" data-do="introNext" ${off ? "disabled" : ""}>${label}</button></div>`;
+    actions(
+      `<button class="go" data-do="introNext" ${off ? "disabled" : ""}>${label}</button>`,
+    );
   const threadsSVG = `<svg id="fib" viewBox="0 0 600 260" aria-hidden="true"><g fill="none" stroke="var(--thread)" stroke-width="5" stroke-linecap="round"></g></svg>`;
+  const choice = (action, k, on, label, hint = "") =>
+    `<button class="opt" data-do="${action}" data-id="${k}" aria-pressed="${on}">${label}${hint && `<small>${hint}</small>`}</button>`;
   const pages = {
-    welcome: () => `${threadsSVG}<h1 tabindex="-1">Work out your own knots</h1>
-      <p>Learn to find a knot and ease it, with your hands and things you already have.</p>${next("Get started")}`,
     breathe: () => {
       const b = intro.breath;
-      const title = !b
-        ? "First, drop your shoulders"
-        : b.done
-          ? "Feel any different?"
-          : b.word;
-      return `${threadsSVG}<h1 tabindex="-1" aria-live="polite" id="breathWord">${title}</h1>
-        ${
-          !b
-            ? `<p>Two slow breaths, about 20 seconds. Letting your shoulders drop makes it easier to relax into the pressure.</p><div class="row"><button class="go" data-do="introBreathe">Start breathing</button><button class="plain" data-do="introNext">Not now</button></div>`
-            : b.done
-              ? `<p>That slow breath out is what you’ll do each time you hold a knot.</p>${next()}`
-              : `<div class="clock" id="breathClock">${b.left}</div>`
-        }`;
+      if (!b)
+        return `${threadsSVG}<h1 tabindex="-1">Work out your own knots</h1><p>Let’s start by dropping your shoulders. Two slow breaths, about 20 seconds.</p>
+          ${actions(`<button class="go" data-do="introBreathe">Begin</button><button class="plain" data-do="introNext">Not now</button>`)}`;
+      if (b.done)
+        return `${threadsSVG}<h1 tabindex="-1">Feel any different?</h1><p>That slow breath out is what you’ll do each time you hold a knot. Next, three quick questions to plan your first session.</p>${next()}`;
+      return `${threadsSVG}<h1 tabindex="-1" aria-live="polite">${b.word}</h1><div class="clock" id="breathClock">${b.left}</div>`;
     },
     spot: () => `<h1 tabindex="-1">Where is it sore?</h1><p>This is your back from behind, so your left is on the left. Tap the closest spot.</p>
       <div class="introBody">${pickSVG()}</div><p role="status"><b>${SPOTS[S.spot].name}, ${S.side} side</b></p>${next()}`,
     tools:
       () => `<h1 tabindex="-1">What do you have?</h1><p>Pick everything you can use. Your hands are enough.</p>
       <div class="choices">${Object.keys(TOOLS)
-        .map(
-          (k) =>
-            `<button class="opt" data-do="introTool" data-id="${k}" aria-pressed="${intro.tools.includes(k)}">${TOOLS[k][0]}<small>${TOOLS[k][1]}</small></button>`,
+        .map((k) =>
+          choice("introTool", k, intro.tools.includes(k), ...TOOLS[k]),
         )
         .join("")}</div>${next("Next", !intro.tools.length)}`,
     when: () => `<h1 tabindex="-1">When will you do it?</h1><p>It’s easier to keep up when it follows something you already do.</p>
       <div class="choices">${Object.keys(WHEN)
-        .map(
-          (k) =>
-            `<button class="opt" data-do="introWhen" data-id="${k}" aria-pressed="${intro.when === k}">${WHEN[k]}</button>`,
-        )
+        .map((k) => choice("introWhen", k, intro.when === k, WHEN[k]))
         .join("")}</div>${next("Next", !intro.when)}`,
     check: () => `<h1 tabindex="-1">Do any of these apply?</h1>
       <ul><li>Chest tightness or trouble breathing with the pain</li><li>A recent fall, accident or injury</li><li>New numbness, tingling or weakness</li><li>Feeling hot, shivery or unwell</li><li>Blood thinners, a past blood clot, osteoporosis, cancer or a healing fracture</li><li>A pacemaker or other implant, if you’ll use the massage gun</li></ul>
-      <div class="row"><button class="go" data-do="introNext">None of these</button><button class="opt" data-do="introUnsure">Yes, or I’m not sure</button></div>`,
-    ready: () => `${threadsSVG}<h1 tabindex="-1">You’re ready</h1>
-      <p style="font-size:23px">${SPOTS[S.spot].name}, ${S.side} side. Start with: ${TOOLS[intro.tools[0]][0].toLowerCase()}. ${WHEN[intro.when] || "Whenever suits you"}.</p>
-      <p>Aim for a “good hurt”, about 5 out of 10. Stop if it’s sharp, tingling or numb.</p>
-      <div class="row"><button class="go" data-do="introFinish">Show me how</button></div>`,
+      ${actions(`<button class="go" data-do="introNext">None of these</button><button class="opt" data-do="introUnsure">Yes, or I’m not sure</button>`)}`,
+    ready: () => {
+      const tool = bestTools()[0] || "hand";
+      return `<h1 tabindex="-1">Your first session</h1>
+        <dl class="planList">
+          <div><dt>${SPOTS[S.spot].name}, ${S.side} side</dt><dd>${SPOTS[S.spot].muscle}</dd></div>
+          <div><dt>${TOOLS[tool][0]}, ${TOOLS[tool][1]}</dt><dd>${WHY_TOOL[S.spot + "-" + tool] || WHY_TOOL[tool]}</dd></div>
+          ${intro.when ? `<div><dt>${WHEN[intro.when]}</dt><dd>${intro.when === "sore" ? "Once a day is plenty to begin with." : "It follows something you already do."}</dd></div>` : ""}
+        </dl>
+        <p>Aim for a “good hurt”, about 5 out of 10. Stop if it’s sharp, tingling or numb.</p>
+        ${actions(`<button class="go" data-do="introFinish">Show me how</button>`)}`;
+    },
   };
-  return `<div class="stack introPage">
+  return `<div class="introPage">
     <div class="introTop">${intro.step ? `<button class="plain" data-do="introBack">Back</button>` : "<span></span>"}
-    ${intro.step < 5 ? `<button class="plain" data-do="introSkip">Skip intro</button>` : ""}</div>
+    ${intro.step < STEPS.indexOf("check") ? `<button class="plain" data-do="introSkip">Skip intro</button>` : ""}</div>
     ${
       intro.step
         ? `<div class="steps" role="img" aria-label="Step ${intro.step} of ${STEPS.length - 1}">${STEPS.slice(
@@ -598,7 +614,6 @@ function introGo(step) {
   intro.step = step;
   intro.breath = null;
   tension = shown = 1;
-  if (STEPS[step] === "ready") tension = 0.1;
   render();
   $("main h1").focus({ preventScroll: true });
 }
@@ -606,7 +621,7 @@ function introSave() {
   setup = {
     spot: S.spot,
     side: S.side,
-    tools: intro.tools.length ? intro.tools : ["hand"],
+    tools: intro.tools.length ? bestTools() : ["hand"],
     when: intro.when,
   };
   store.set("setup", setup);
@@ -682,6 +697,10 @@ function render(keep) {
   const tag =
     f && f.closest && f.closest("main") ? f.tagName.toLowerCase() : "";
   document.body.classList.toggle("intro", S.view === "intro");
+  // The breathing screen fills with colour, and cools as the threads loosen.
+  const breathing = S.view === "intro" && STEPS[intro.step] === "breathe";
+  document.body.classList.toggle("tense", breathing && tension > 0.5);
+  document.body.classList.toggle("eased", breathing && tension <= 0.5);
   $("#m").innerHTML = V[S.view]();
   $$("nav button").forEach((b) =>
     b.dataset.v === S.view

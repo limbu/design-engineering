@@ -5,12 +5,10 @@ import SwiftUI
 struct UnknotApp: App {
     var body: some Scene {
         WindowGroup {
-            ZStack {
-                Color(red: 217 / 255, green: 228 / 255, blue: 230 / 255)
-                    .ignoresSafeArea()
-                WebView()
-                    .ignoresSafeArea(.all, edges: .bottom)
-            }
+            // Fills the whole screen. style.css keeps the content clear of the notch and home bar.
+            WebView()
+                .ignoresSafeArea()
+                .background(Color(red: 217 / 255, green: 228 / 255, blue: 230 / 255).ignoresSafeArea())
         }
     }
 }
