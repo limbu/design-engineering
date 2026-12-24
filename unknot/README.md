@@ -1,6 +1,6 @@
 # Unknot
 
-A self-massage trainer for knots in the traps and around the shoulder blade. Runs locally, no account, no server.
+A self-massage trainer for knots all over the body: 15 spots, front and back. Runs locally, no account, no server.
 
 **Run it:** double-click `index.html`, or open the folder in VS Code and use Live Server.
 

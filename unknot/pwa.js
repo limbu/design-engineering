@@ -24,3 +24,10 @@ async function keepAwake(on) {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && tick) keepAwake(true);
 });
+
+// 3. Small taps you can feel. "step" helps in a session, when you can't see the screen.
+function haptic(kind) {
+  const native = window.webkit?.messageHandlers?.haptic;
+  if (native) return native.postMessage(kind);
+  navigator.vibrate?.({ tap: 8, step: [30, 60, 30], done: [20, 40, 60] }[kind]);
+}

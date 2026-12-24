@@ -18,6 +18,8 @@ A local self-massage trainer. The owner is a product designer with an HTML and C
 - The log stays in the browser (localStorage, keys start with `unknot.`).
 
 ## Code map
+- Body spots: 15, on `front` or `back`, in `SPOTS` (`data.js`). Each needs a matching entry in `T` for every tool in its `best` list, plus `care` if it has its own warning. Front view swaps left and right (`mirrored()`).
+- Motion: the "shapes and motion" part of `style.css`. `render()` slides new screens in; `render(1)` redraws without sliding. Keep the reduced-motion rule. Vibration goes through `haptic()` in `pwa.js` to Swift.
 - `data.js`: content only. `app.js`: state in `S`, screens in `V`, button actions in `DO`, and `render()` redraws `<main>`.
 - Check changes by opening `index.html`: pick a spot, run a session, save it, reload, and confirm the log is still there.
 

@@ -11,6 +11,7 @@ struct WebView: UIViewRepresentable {
         config.allowsInlineMediaPlayback = true
         config.setURLSchemeHandler(BundleFiles(), forURLScheme: BundleFiles.scheme)
         config.userContentController.add(context.coordinator, name: "keepAwake")
+        config.userContentController.add(context.coordinator, name: "haptic")
 
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = context.coordinator
@@ -58,10 +59,18 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
 
 // Handles the things a web page has to ask the phone for.
 final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
-    // Keep the screen on during a session (see pwa.js).
+    // Messages from pwa.js: keep the screen on during a session, or tap the phone's motor.
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
-        UIApplication.shared.isIdleTimerDisabled = (message.body as? Bool) ?? false
+        if message.name == "haptic" {
+            switch message.body as? String {
+            case "step": UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+            case "done": UINotificationFeedbackGenerator().notificationOccurred(.success)
+            default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
+        } else {
+            UIApplication.shared.isIdleTimerDisabled = (message.body as? Bool) ?? false
+        }
     }
 
     // Links to YouTube and the NHS open outside the app.

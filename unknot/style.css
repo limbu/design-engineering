@@ -480,3 +480,516 @@ body::before {
 .eased .introActions {
   background: none;
 }
+
+/* ---------- shapes and motion ----------
+   Soft, chunky pieces that sink when pressed and spring back.
+   Everything here switches off if the phone is set to reduce motion. */
+:root {
+  --panel: #fff;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.go,
+.opt,
+.stop,
+.scale button {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.35s var(--spring);
+}
+.go {
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #7c1a3d;
+}
+.go:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #7c1a3d;
+  transition-duration: 0.06s;
+}
+.go:disabled,
+.introActions .go:disabled {
+  box-shadow: none;
+}
+.opt {
+  border-color: transparent;
+  border-radius: 20px;
+  padding: 12px 20px;
+  box-shadow: 0 3px 0 var(--line);
+}
+.opt[aria-pressed="true"] {
+  box-shadow: 0 3px 0 #0f0716;
+}
+.opt:active {
+  transform: translateY(3px) scale(0.985);
+  box-shadow: 0 0 0 var(--line);
+  transition-duration: 0.06s;
+}
+.stop {
+  border-radius: 999px;
+}
+.stop:active {
+  transform: scale(0.96);
+}
+.scale button {
+  border-color: transparent;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--line);
+}
+.scale button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.note,
+.warn {
+  border: 0;
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: #f7e7bb;
+}
+.warn {
+  background: #f8d8dd;
+}
+.steps i {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.just {
+  animation: bounce 0.5s var(--spring);
+}
+.spot.just {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.choices .opt.just[aria-pressed="true"]::after {
+  animation: tick 0.45s var(--spring) backwards;
+}
+@keyframes bounce {
+  0% {
+    transform: scale(0.94);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+}
+@keyframes tick {
+  0% {
+    transform: rotate(10deg) scale(0);
+  }
+}
+
+/* Tabs: a floating bar on phones, with a pill that slides to the open tab */
+nav {
+  position: relative;
+  isolation: isolate;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgb(42 26 53 / 0.14);
+}
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 8px 16px;
+}
+nav .pill {
+  position: absolute;
+  z-index: -1;
+  inset: 6px auto 6px 0;
+  border-radius: 999px;
+  background: #f3cfd6;
+  transition:
+    transform 0.5s var(--spring),
+    width 0.5s var(--glide),
+    opacity 0.2s;
+}
+nav svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+nav .dot {
+  fill: currentColor;
+}
+nav [aria-current] svg {
+  animation: bounce 0.5s var(--spring);
+}
+@media (max-width: 640px) {
+  nav {
+    position: fixed;
+    z-index: 5;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-radius: 30px;
+    transition: transform 0.5s var(--glide);
+  }
+  nav .pill {
+    border-radius: 24px;
+  }
+  nav button {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 52px;
+    padding: 7px 0 5px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  main {
+    padding-bottom: 130px;
+  }
+  .running nav {
+    transform: translateY(160%);
+    visibility: hidden;
+  }
+  .running main {
+    padding-bottom: 40px;
+  }
+}
+
+/* New screens slide in, one piece after another */
+main[data-enter] .stage,
+main[data-enter] .stack > *,
+main[data-enter] .introPage > :not(.introTop, .steps) {
+  animation: arrive 0.6s var(--glide) backwards;
+}
+main[data-enter="back"] {
+  --from: -44px;
+}
+main[data-enter] .stack > :nth-child(2),
+main[data-enter] .introPage > :nth-child(4) {
+  animation-delay: 0.06s;
+}
+main[data-enter] .stack > :nth-child(3),
+main[data-enter] .introPage > :nth-child(5) {
+  animation-delay: 0.12s;
+}
+main[data-enter] .stack > :nth-child(n + 4),
+main[data-enter] .introPage > :nth-child(n + 6) {
+  animation-delay: 0.18s;
+}
+main[data-enter] .choices .opt {
+  animation: rise 0.55s var(--spring) backwards;
+}
+main[data-enter] .choices .opt:nth-child(1) {
+  animation-delay: 0.1s;
+}
+main[data-enter] .choices .opt:nth-child(2) {
+  animation-delay: 0.17s;
+}
+main[data-enter] .choices .opt:nth-child(3) {
+  animation-delay: 0.24s;
+}
+main[data-enter] .choices .opt:nth-child(4) {
+  animation-delay: 0.31s;
+}
+main[data-enter] .steps .n {
+  background: var(--line);
+}
+main[data-enter] .steps .n::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--thread);
+  transform-origin: left;
+  animation: fill 0.6s var(--glide) backwards;
+}
+main {
+  overflow-x: clip;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 44px));
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.swap {
+  animation: rise 0.5s var(--glide) backwards;
+}
+
+/* The spot you picked keeps a slow pulse */
+.spot[aria-pressed="true"] .ring {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    r: 22px;
+  }
+}
+
+/* Breathing: loops of thread that open as you breathe in and close as you breathe out */
+.orb,
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(62vw, 270px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.orb b,
+.ring b {
+  position: relative;
+  font-size: 84px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.orb i {
+  position: absolute;
+  inset: 0;
+  border: 5px solid var(--ease);
+  border-radius: 47% 53% 52% 48% / 52% 47% 53% 48%;
+  rotate: calc(var(--n) * 47deg);
+}
+.orb i:nth-child(2) {
+  --n: 1;
+}
+.orb i:nth-child(3) {
+  --n: 2;
+}
+.orb.in i {
+  border-color: var(--thread);
+  animation: breatheIn 4s ease-in-out both;
+}
+.orb.out i {
+  animation: breatheOut 6s ease-in-out both;
+}
+.eased .orb i {
+  border-color: var(--ease);
+}
+@keyframes breatheIn {
+  from {
+    transform: scale(0.55);
+  }
+  to {
+    transform: scale(calc(1 - var(--n, 0) * 0.07)) rotate(40deg);
+  }
+}
+@keyframes breatheOut {
+  from {
+    transform: scale(calc(1 - var(--n, 0) * 0.07)) rotate(40deg);
+  }
+  to {
+    transform: scale(0.55);
+  }
+}
+
+/* Session timer: the ring runs down, and holds send out slow ripples */
+.ring svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.ring circle {
+  fill: none;
+  stroke: rgb(42 26 53 / 0.13);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ring #ring {
+  stroke: var(--thread);
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 1s linear;
+}
+.eased .ring #ring {
+  stroke: var(--ease);
+}
+.ring i {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: var(--panel);
+  opacity: 0;
+}
+.ring.holding i {
+  animation: ripple 5s ease-out infinite;
+}
+.ring.holding i:nth-child(2) {
+  animation-delay: 2.5s;
+}
+.ring.paused i {
+  animation: none;
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+.stopBar {
+  position: sticky;
+  z-index: 3;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+
+/* Result: threads move from the first score to the second */
+.resultArt {
+  position: relative;
+  max-width: 480px;
+}
+.burst {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  pointer-events: none;
+}
+.burst path {
+  fill: none;
+  stroke: var(--tool);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: fly 1.1s 0.9s var(--glide);
+}
+@keyframes fly {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  45% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+#fib {
+  cursor: grab;
+  touch-action: pan-y;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Whole-body picker */
+.bodyPick {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.stage .bodyMap,
+.introBody .bodyMap {
+  width: auto;
+  max-width: 100%;
+  /* Leaves room for the tabs, so your feet are always on screen */
+  height: clamp(
+    330px,
+    calc(
+      100dvh - 275px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    ),
+    760px
+  );
+  max-height: none;
+  touch-action: manipulation;
+}
+.introBody .bodyMap {
+  height: clamp(300px, 46dvh, 620px);
+}
+.bodyMap.spin {
+  animation: spin 0.55s var(--glide);
+}
+@keyframes spin {
+  from {
+    transform: perspective(900px) rotateY(88deg);
+  }
+}
+.seg {
+  display: flex;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+.seg button {
+  min-width: 104px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.bodyMap .spot[aria-pressed="true"] .ring {
+  animation: pulseBig 2.4s ease-in-out infinite;
+}
+@keyframes pulseBig {
+  50% {
+    r: 27px;
+  }
+}
+details .row {
+  margin-top: 12px;
+}
+summary {
+  min-height: 44px;
+  align-content: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 460px;
+}
+.controls .opt {
+  padding-inline: 8px;
+  text-align: center;
+}
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+a {
+  color: #8f1f46;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+}
