@@ -1,12 +1,13 @@
 // Service worker: keeps a copy of the app on the phone so it opens offline.
 // It tries the network first, so updates show up as soon as you're online.
-const CACHE = "unknot-v1";
+const CACHE = "unknot-v2";
 const FILES = [
   "./",
   "index.html",
   "style.css",
   "data.js",
   "app.js",
+  "notes.js",
   "pwa.js",
   "familjen-grotesk.woff2",
   "manifest.webmanifest",

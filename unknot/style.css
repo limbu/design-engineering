@@ -327,3 +327,46 @@ button {
     white-space: nowrap;
   }
 }
+
+/* Photos, videos and voice notes */
+.photo {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.photo img,
+#m video {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+}
+#draft .photo {
+  cursor: crosshair;
+}
+.cross {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background:
+    linear-gradient(var(--thread), var(--thread)) center / 28px 6px no-repeat,
+    linear-gradient(var(--thread), var(--thread)) center / 6px 28px no-repeat,
+    linear-gradient(#fff, #fff) center / 34px 12px no-repeat,
+    linear-gradient(#fff, #fff) center / 12px 34px no-repeat;
+  pointer-events: none;
+}
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+audio {
+  width: 100%;
+  max-width: 480px;
+}

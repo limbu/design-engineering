@@ -377,7 +377,9 @@ const V = {
     )
     .join("")}</div>
   <div class="note"><h3>${p.muscle}</h3><p>${p.find}</p></div>
-  <h2>What will you use?</h2><div class="row">${Object.keys(TOOLS)
+  <div><button class="opt" data-v="notes">Show where it hurts<small>mark a photo, film it, or say it</small></button></div><h2>What will you use?</h2><div class="row">${Object.keys(
+    TOOLS,
+  )
     .map(
       (k) =>
         `<button class="opt" data-tool="${k}" aria-pressed="${S.tool === k}">${TOOLS[k][0]}<small>${TOOLS[k][1]}</small></button>`,
@@ -475,7 +477,7 @@ function logView() {
   const done = log.filter((e) => !e.stopped);
   const old = log.length && Date.now() - log[log.length - 1].t > 12096e5;
   if (!log.length)
-    return `<div class="stack"><h1>Nothing logged yet</h1><p>Finish a session and rate the spot before and after. You’ll see here which tool works best for you.</p><div><button class="go" data-v="work">Work on a knot</button></div></div>`;
+    return `<div class="stack"><h1>Nothing logged yet</h1><p>Finish a session and rate the spot before and after. You’ll see here which tool works best for you.</p><div class="row"><button class="go" data-v="work">Work on a knot</button><button class="opt" data-v="notes">My photos, videos and voice notes</button></div></div>`;
   const by = Object.keys(TOOLS)
     .map((k) => {
       const a = done.filter((e) => e.tool === k);
@@ -489,7 +491,7 @@ function logView() {
     })
     .filter(Boolean)
     .sort((a, b) => b[2] - a[2]);
-  return `<div class="stack"><h1>What’s working</h1>${old ? `<div class="warn"><p>You’ve been logging for over two weeks. If the pain is getting worse or hasn’t improved in that time, the NHS advice is to see a GP. You may also be able to refer yourself to a physio.</p></div>` : ""}
+  return `<div class="stack"><h1>What’s working</h1><div><button class="opt" data-v="notes">My photos, videos and voice notes</button></div>${old ? `<div class="warn"><p>You’ve been logging for over two weeks. If the pain is getting worse or hasn’t improved in that time, the NHS advice is to see a GP. You may also be able to refer yourself to a physio.</p></div>` : ""}
  ${by.map(([k, n, d]) => `<p style="font-size:24px"><b>${TOOLS[k][0]}</b>: ${d > 0 ? `${d.toFixed(1)} points less sore` : d < 0 ? `${(-d).toFixed(1)} points more sore` : "no change"} on average, over ${n} session${n > 1 ? "s" : ""}</p>`).join("")}
  <div class="scroll"><table><thead><tr><th>When</th><th>Spot</th><th>Used</th><th>Before</th><th>After</th></tr></thead><tbody>${log.map((e) => `<tr><td>${new Date(e.t).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</td><td>${SPOTS[e.spot].name}, ${e.side}</td><td>${TOOLS[e.tool][0]}</td><td>${e.before}</td><td>${e.stopped ? "Stopped early" : e.after}</td></tr>`).join("")}</tbody></table></div>
  <p class="muted">Kept only in this browser on this computer.</p><div><button class="plain" data-do="clear">Delete all entries</button></div></div>`;
@@ -595,7 +597,7 @@ document.addEventListener("click", (e) => {
     S.view = d.v;
     return render();
   }
-  if (d.do) return DO[d.do]();
+  if (d.do) return DO[d.do](b);
   if (d.s) {
     S.spot = d.s;
     S.side = d.side;

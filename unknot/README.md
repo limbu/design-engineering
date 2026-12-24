@@ -16,6 +16,7 @@ A self-massage trainer for knots in the traps and around the shoulder blade. Run
 | `style.css` | All the styling, with colours as variables at the top |
 | `data.js` | All the words: spots, tools, steps, videos, quiz |
 | `app.js` | State, drawings, timer, voice and screens |
+| `notes.js` | Photos with crosses, videos and voice notes, saved on the device |
 | `pwa.js`, `sw.js`, `manifest.webmanifest` | What makes it installable, offline and full screen |
 
 Unknot teaches self-massage. It does not diagnose pain. See "When not to" in the app.
