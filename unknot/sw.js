@@ -1,6 +1,6 @@
 // Service worker: keeps a copy of the app on the phone so it opens offline.
 // It tries the network first, so updates show up as soon as you're online.
-const CACHE = "unknot-v2";
+const CACHE = "unknot-v3";
 const FILES = [
   "./",
   "index.html",

@@ -13,6 +13,7 @@ A local self-massage trainer. The owner is a product designer with an HTML and C
 - MVP scope. Visual polish comes later and belongs to the owner.
 - It must keep running locally with no account and no server-side code.
 - Keep the safety content: the "When not to" screen, the Stop button, and staying off the spine and the front and sides of the neck. Check any new health advice against a reliable source such as the NHS.
+- First-time intro: `introView()` in `app.js`, saved as `unknot.setup`. Keep the safety check even when the intro is skipped.
 - Photos, videos and voice notes stay on the device (IndexedDB, `notes.js`). Never upload them.
 - The log stays in the browser (localStorage, keys start with `unknot.`).
 

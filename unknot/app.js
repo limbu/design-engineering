@@ -362,6 +362,9 @@ const scale = (id, v) =>
   `<div class="scale" id="${id}" role="group" aria-label="Soreness from 0 to 10">${Array.from({ length: 11 }, (_, i) => `<button data-n="${i}" aria-pressed="${v === i}">${i}</button>`).join("")}</div>`;
 const DANGER = `<div class="warn stack" style="gap:10px"><h3>Call 999</h3><p>Pain in your chest or upper back that comes with chest tightness, trouble breathing, sweating, feeling sick or light-headed, or that spreads to your arm, neck or jaw. That is not a knot.</p></div>`;
 const V = {
+  intro() {
+    return introView();
+  },
   work() {
     if (S.phase === "run") return runView();
     if (S.phase === "after") return afterView();
@@ -377,7 +380,7 @@ const V = {
     )
     .join("")}</div>
   <div class="note"><h3>${p.muscle}</h3><p>${p.find}</p></div>
-  <div><button class="opt" data-v="notes">Show where it hurts<small>mark a photo, film it, or say it</small></button></div><h2>What will you use?</h2><div class="row">${Object.keys(
+  <div><button class="opt" data-v="notes">Show where it hurts<small>mark a photo, film it, or say it</small></button></div><h2>What will you use?</h2>${setup?.when ? `<p class="muted">Your plan: ${WHEN[setup.when].toLowerCase()}.</p>` : ""}<div class="row">${Object.keys(
     TOOLS,
   )
     .map(
@@ -502,8 +505,171 @@ function safeView() {
  <div class="note"><h3>Check with a GP or pharmacist before you start if you</h3><ul><li>take blood thinners, bruise easily, or have had a blood clot</li><li>have osteoporosis, cancer, or a healing fracture</li><li>have a pacemaker or other implant and want to use the massage gun</li></ul></div>
  <h2>Always keep off</h2><ul><li>The spine, ribs, shoulder blade and any other bone</li><li>The front and sides of your neck, with any tool</li><li>Broken skin, bruises, swelling or a fresh strain</li></ul>
  <h2>Give it two weeks</h2><p>If it’s getting worse, or no better after two weeks, see a GP. This app teaches self-massage. It can’t tell you what is causing the pain.</p>
- <h3>Where this comes from</h3><ul><li><a href="https://www.nhs.uk/conditions/shoulder-pain/">NHS: shoulder pain</a></li><li><a href="https://safety.unimelb.edu.au/__data/assets/pdf_file/0003/4812555/Targetting-trigger-points.pdf">University of Melbourne: targeting trigger points</a></li><li><a href="https://www.sports-injury-physio.com/post/how-to-use-a-massage-gun-avoid-these-mistakes">Sports Injury Physio: using a massage gun</a></li><li><a href="https://www.painscience.com/articles/self-massage.php">PainScience: self-massage for trigger points</a></li></ul></div>`;
+ <div><button class="plain" data-do="introAgain">See the intro again</button></div><h3>Where this comes from</h3><ul><li><a href="https://www.nhs.uk/conditions/shoulder-pain/">NHS: shoulder pain</a></li><li><a href="https://safety.unimelb.edu.au/__data/assets/pdf_file/0003/4812555/Targetting-trigger-points.pdf">University of Melbourne: targeting trigger points</a></li><li><a href="https://www.sports-injury-physio.com/post/how-to-use-a-massage-gun-avoid-these-mistakes">Sports Injury Physio: using a massage gun</a></li><li><a href="https://www.painscience.com/articles/self-massage.php">PainScience: self-massage for trigger points</a></li></ul></div>`;
 }
+
+/* ---------- first-time intro ---------- */
+// A taste of the app first (two slow breaths), then only questions that change something.
+const STEPS = ["welcome", "breathe", "spot", "tools", "when", "check", "ready"];
+const WHEN = {
+  shower: "After a shower",
+  work: "After work or driving",
+  bed: "Before bed",
+  sore: "Only when it’s sore",
+};
+let setup = store.get("setup", null); // null until the intro is finished or skipped
+let intro = { step: 0, tools: ["ball"], when: null, breath: null };
+let breathTimer = null;
+if (setup) {
+  S.spot = setup.spot;
+  S.side = setup.side;
+  S.tool = setup.tools[0];
+} else S.view = "intro";
+
+function introView() {
+  const name = STEPS[intro.step];
+  const next = (label = "Next", off = false) =>
+    `<div><button class="go" data-do="introNext" ${off ? "disabled" : ""}>${label}</button></div>`;
+  const threadsSVG = `<svg id="fib" viewBox="0 0 600 260" aria-hidden="true"><g fill="none" stroke="var(--thread)" stroke-width="5" stroke-linecap="round"></g></svg>`;
+  const pages = {
+    welcome: () => `${threadsSVG}<h1 tabindex="-1">Work out your own knots</h1>
+      <p>Learn to find a knot and ease it, with your hands and things you already have.</p>${next("Get started")}`,
+    breathe: () => {
+      const b = intro.breath;
+      const title = !b
+        ? "First, drop your shoulders"
+        : b.done
+          ? "Feel any different?"
+          : b.word;
+      return `${threadsSVG}<h1 tabindex="-1" aria-live="polite" id="breathWord">${title}</h1>
+        ${
+          !b
+            ? `<p>Two slow breaths, about 20 seconds. Letting your shoulders drop makes it easier to relax into the pressure.</p><div class="row"><button class="go" data-do="introBreathe">Start breathing</button><button class="plain" data-do="introNext">Not now</button></div>`
+            : b.done
+              ? `<p>That slow breath out is what you’ll do each time you hold a knot.</p>${next()}`
+              : `<div class="clock" id="breathClock">${b.left}</div>`
+        }`;
+    },
+    spot: () => `<h1 tabindex="-1">Where is it sore?</h1><p>This is your back from behind, so your left is on the left. Tap the closest spot.</p>
+      <div class="introBody">${pickSVG()}</div><p role="status"><b>${SPOTS[S.spot].name}, ${S.side} side</b></p>${next()}`,
+    tools:
+      () => `<h1 tabindex="-1">What do you have?</h1><p>Pick everything you can use. Your hands are enough.</p>
+      <div class="choices">${Object.keys(TOOLS)
+        .map(
+          (k) =>
+            `<button class="opt" data-do="introTool" data-id="${k}" aria-pressed="${intro.tools.includes(k)}">${TOOLS[k][0]}<small>${TOOLS[k][1]}</small></button>`,
+        )
+        .join("")}</div>${next("Next", !intro.tools.length)}`,
+    when: () => `<h1 tabindex="-1">When will you do it?</h1><p>It’s easier to keep up when it follows something you already do.</p>
+      <div class="choices">${Object.keys(WHEN)
+        .map(
+          (k) =>
+            `<button class="opt" data-do="introWhen" data-id="${k}" aria-pressed="${intro.when === k}">${WHEN[k]}</button>`,
+        )
+        .join("")}</div>${next("Next", !intro.when)}`,
+    check: () => `<h1 tabindex="-1">Do any of these apply?</h1>
+      <ul><li>Chest tightness or trouble breathing with the pain</li><li>A recent fall, accident or injury</li><li>New numbness, tingling or weakness</li><li>Feeling hot, shivery or unwell</li><li>Blood thinners, a past blood clot, osteoporosis, cancer or a healing fracture</li><li>A pacemaker or other implant, if you’ll use the massage gun</li></ul>
+      <div class="row"><button class="go" data-do="introNext">None of these</button><button class="opt" data-do="introUnsure">Yes, or I’m not sure</button></div>`,
+    ready: () => `${threadsSVG}<h1 tabindex="-1">You’re ready</h1>
+      <p style="font-size:23px">${SPOTS[S.spot].name}, ${S.side} side. Start with: ${TOOLS[intro.tools[0]][0].toLowerCase()}. ${WHEN[intro.when] || "Whenever suits you"}.</p>
+      <p>Aim for a “good hurt”, about 5 out of 10. Stop if it’s sharp, tingling or numb.</p>
+      <div class="row"><button class="go" data-do="introFinish">Show me how</button></div>`,
+  };
+  return `<div class="stack introPage">
+    <div class="introTop">${intro.step ? `<button class="plain" data-do="introBack">Back</button>` : "<span></span>"}
+    ${intro.step < 5 ? `<button class="plain" data-do="introSkip">Skip intro</button>` : ""}</div>
+    ${
+      intro.step
+        ? `<div class="steps" role="img" aria-label="Step ${intro.step} of ${STEPS.length - 1}">${STEPS.slice(
+            1,
+          )
+            .map(
+              (_, i) =>
+                `<i class="${i + 1 < intro.step ? "d" : i + 1 === intro.step ? "n" : ""}"></i>`,
+            )
+            .join("")}</div>`
+        : ""
+    }
+    ${pages[name]()}</div>`;
+}
+function introGo(step) {
+  clearInterval(breathTimer);
+  hush();
+  intro.step = step;
+  intro.breath = null;
+  tension = shown = 1;
+  if (STEPS[step] === "ready") tension = 0.1;
+  render();
+  $("main h1").focus({ preventScroll: true });
+}
+function introSave() {
+  setup = {
+    spot: S.spot,
+    side: S.side,
+    tools: intro.tools.length ? intro.tools : ["hand"],
+    when: intro.when,
+  };
+  store.set("setup", setup);
+  S.tool = setup.tools[0];
+}
+function breathe() {
+  // word, seconds, how tight the threads look at the end
+  const parts = [
+    ["Breathe in", 4, 1],
+    ["Breathe out", 6, 0.5],
+    ["Breathe in", 4, 0.65],
+    ["Breathe out", 6, 0.05],
+  ];
+  let i = 0;
+  const begin = () => {
+    intro.breath = { word: parts[i][0], left: parts[i][1] };
+    tension = parts[i][2];
+    say(parts[i][0]);
+    render(1);
+  };
+  begin();
+  breathTimer = setInterval(() => {
+    if (--intro.breath.left > 0)
+      return ($("#breathClock").textContent = intro.breath.left);
+    if (++i < parts.length) return begin();
+    clearInterval(breathTimer);
+    intro.breath = { done: true };
+    render(1);
+  }, 1000);
+}
+const INTRO_DO = {
+  introNext: () => introGo(intro.step + 1),
+  introBack: () => introGo(intro.step - 1),
+  introBreathe: breathe,
+  introTool(b) {
+    const k = b.dataset.id;
+    intro.tools = intro.tools.includes(k)
+      ? intro.tools.filter((t) => t !== k)
+      : [...intro.tools, k];
+    render(1);
+  },
+  introWhen(b) {
+    intro.when = b.dataset.id;
+    render(1);
+  },
+  // Skipping still shows the safety check.
+  introSkip: () => introGo(STEPS.indexOf("check")),
+  introUnsure() {
+    introSave();
+    S.view = "safe";
+    render();
+  },
+  introFinish() {
+    introSave();
+    S.view = "work";
+    DO.how();
+  },
+  introAgain() {
+    intro = { step: 0, tools: setup.tools, when: setup.when, breath: null };
+    S.view = "intro";
+    introGo(0);
+  },
+};
 
 function render(keep) {
   const f = document.activeElement,
@@ -515,6 +681,7 @@ function render(keep) {
         .join("");
   const tag =
     f && f.closest && f.closest("main") ? f.tagName.toLowerCase() : "";
+  document.body.classList.toggle("intro", S.view === "intro");
   $("#m").innerHTML = V[S.view]();
   $$("nav button").forEach((b) =>
     b.dataset.v === S.view
@@ -649,5 +816,6 @@ document.addEventListener("keydown", (e) => {
     DO.pause();
   }
 });
+Object.assign(DO, INTRO_DO);
 render();
 requestAnimationFrame(animate);
