@@ -19,3 +19,9 @@ A local self-massage trainer. The owner is a product designer with an HTML and C
 ## Code map
 - `data.js`: content only. `app.js`: state in `S`, screens in `V`, button actions in `DO`, and `render()` redraws `<main>`.
 - Check changes by opening `index.html`: pick a spot, run a session, save it, reload, and confirm the log is still there.
+
+## Native app (`ios/`)
+- A SwiftUI shell with one WKWebView. It bundles the web files in this folder directly (the "Web" group), so there is no second copy to update. Add any new web file to the Xcode target too.
+- It was written without access to Xcode. Until the owner says it has run on a device, treat a build error as likely ours. Check with: `xcodebuild -project ios/Unknot.xcodeproj -scheme Unknot -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO`.
+- The owner signs with their own Apple account in Xcode. Never ask for their Apple password.
+- Notes and logs live inside the installed app. Tell the owner before suggesting they delete it.

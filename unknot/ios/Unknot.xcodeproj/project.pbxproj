@@ -1,0 +1,51 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		2E08BC40F382DD32F225AA19 = {isa = PBXBuildFile; fileRef = 33263902BAEB31264DE8B8D0;};
+		33263902BAEB31264DE8B8D0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UnknotApp.swift"; sourceTree = "<group>";};
+		9585011B47B06E7C0E0C0E41 = {isa = PBXBuildFile; fileRef = 1ECFA05E481B543DAD53204D;};
+		1ECFA05E481B543DAD53204D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WebView.swift"; sourceTree = "<group>";};
+		887BE0E24B4166D19A679FCA = {isa = PBXBuildFile; fileRef = 5077EAFE552017C15E89D287;};
+		5077EAFE552017C15E89D287 = {isa = PBXFileReference; lastKnownFileType = text.html; path = "index.html"; sourceTree = "<group>";};
+		21CCAA480E7D18F68F46235C = {isa = PBXBuildFile; fileRef = AC5E281B1F4A04DC15BAF406;};
+		AC5E281B1F4A04DC15BAF406 = {isa = PBXFileReference; lastKnownFileType = text.css; path = "style.css"; sourceTree = "<group>";};
+		7373214AB2AE36D09AB5193D = {isa = PBXBuildFile; fileRef = E3A8B0C61A8681F34910C6BD;};
+		E3A8B0C61A8681F34910C6BD = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "data.js"; sourceTree = "<group>";};
+		7A5FEDE84C0C5B4709DA1339 = {isa = PBXBuildFile; fileRef = 83599B84513FE1E29269C4F4;};
+		83599B84513FE1E29269C4F4 = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "app.js"; sourceTree = "<group>";};
+		DC4E30396ED1C274CAC940DB = {isa = PBXBuildFile; fileRef = 79B9B3C48F1BCA13E83D0032;};
+		79B9B3C48F1BCA13E83D0032 = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "notes.js"; sourceTree = "<group>";};
+		A45F1C8AB8493C958CB83256 = {isa = PBXBuildFile; fileRef = 37A056964113908B4D4887D0;};
+		37A056964113908B4D4887D0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "pwa.js"; sourceTree = "<group>";};
+		3E356ED670B4AE5887BA27DE = {isa = PBXBuildFile; fileRef = A24D5A72BFB766B2A09BE180;};
+		A24D5A72BFB766B2A09BE180 = {isa = PBXFileReference; lastKnownFileType = file; path = "familjen-grotesk.woff2"; sourceTree = "<group>";};
+		3546589122D36B891695E724 = {isa = PBXBuildFile; fileRef = 41EBE7E57E12B2D1CA8A14B7;};
+		41EBE7E57E12B2D1CA8A14B7 = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-192.png"; sourceTree = "<group>";};
+		683F52456090CC3264A04A05 = {isa = PBXBuildFile; fileRef = 4DC7CE8F08BBCE8537E59448;};
+		4DC7CE8F08BBCE8537E59448 = {isa = PBXFileReference; lastKnownFileType = image.png; path = "apple-touch-icon.png"; sourceTree = "<group>";};
+		A26313FF3944D470C3B1C2C0 = {isa = PBXBuildFile; fileRef = 1F4B180DCF8448A50CD42A9F;};
+		1F4B180DCF8448A50CD42A9F = {isa = PBXFileReference; lastKnownFileType = text.json; path = "manifest.webmanifest"; sourceTree = "<group>";};
+		92BD27EEFD8E8B17905318D6 = {isa = PBXBuildFile; fileRef = 60FA72A05281DB7609019B18;};
+		60FA72A05281DB7609019B18 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>";};
+		D2A57DC1D883FD21FB995169 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Unknot.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		B19911C44BD755AB4F173858 = {isa = PBXGroup; children = (107135D82C0898ACC5295C33, 1C28FB05912B8AF78CE950CF, 3936A56E033FE156B0D38F79,); sourceTree = "<group>";};
+		107135D82C0898ACC5295C33 = {isa = PBXGroup; children = (33263902BAEB31264DE8B8D0, 1ECFA05E481B543DAD53204D, 60FA72A05281DB7609019B18,); path = Unknot; sourceTree = "<group>";};
+		1C28FB05912B8AF78CE950CF = {isa = PBXGroup; children = (5077EAFE552017C15E89D287, AC5E281B1F4A04DC15BAF406, E3A8B0C61A8681F34910C6BD, 83599B84513FE1E29269C4F4, 79B9B3C48F1BCA13E83D0032, 37A056964113908B4D4887D0, A24D5A72BFB766B2A09BE180, 41EBE7E57E12B2D1CA8A14B7, 4DC7CE8F08BBCE8537E59448, 1F4B180DCF8448A50CD42A9F,); name = Web; path = ..; sourceTree = "<group>";};
+		3936A56E033FE156B0D38F79 = {isa = PBXGroup; children = (D2A57DC1D883FD21FB995169,); name = Products; sourceTree = "<group>";};
+		25D902C24283AB8CFBAC54DF = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (2E08BC40F382DD32F225AA19, 9585011B47B06E7C0E0C0E41,);};
+		8F51EF3B9040A527832BEBBA = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = ();};
+		9B207167E5381C47682C6B4F = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (887BE0E24B4166D19A679FCA, 21CCAA480E7D18F68F46235C, 7373214AB2AE36D09AB5193D, 7A5FEDE84C0C5B4709DA1339, DC4E30396ED1C274CAC940DB, A45F1C8AB8493C958CB83256, 3E356ED670B4AE5887BA27DE, 3546589122D36B891695E724, 683F52456090CC3264A04A05, A26313FF3944D470C3B1C2C0, 92BD27EEFD8E8B17905318D6,);};
+		058DE92451763E137316DF3A = {isa = PBXNativeTarget; buildConfigurationList = 42E7EF3662A4459C9C98F897; buildPhases = (25D902C24283AB8CFBAC54DF, 8F51EF3B9040A527832BEBBA, 9B207167E5381C47682C6B4F,); buildRules = (); dependencies = (); name = Unknot; productName = Unknot; productReference = D2A57DC1D883FD21FB995169; productType = "com.apple.product-type.application";};
+		4DC844ABCCFC0D132D087C1C = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = {058DE92451763E137316DF3A = {CreatedOnToolsVersion = 16.0;};};}; buildConfigurationList = 1746C6E2409525C3FFBB01D7; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = B19911C44BD755AB4F173858; productRefGroup = 3936A56E033FE156B0D38F79; projectDirPath = ""; projectRoot = ""; targets = (058DE92451763E137316DF3A,);};
+		B69466B536F8CE43B6356EC1 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; name = Debug;};
+		64E1E1CBE1CA8E88EF3A838A = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release;};
+		626726E60BD1215F36719A30 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Unknot; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness"; INFOPLIST_KEY_NSCameraUsageDescription = "To take a photo or video of where it hurts. It stays on this device."; INFOPLIST_KEY_NSMicrophoneUsageDescription = "To record voice notes and sound on videos. They stay on this device."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIUserInterfaceStyle = Light; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",); PRODUCT_BUNDLE_IDENTIFIER = com.anmollimbu.unknot; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug;};
+		E7D707A26E7F7B6FF52C489C = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Unknot; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness"; INFOPLIST_KEY_NSCameraUsageDescription = "To take a photo or video of where it hurts. It stays on this device."; INFOPLIST_KEY_NSMicrophoneUsageDescription = "To record voice notes and sound on videos. They stay on this device."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIUserInterfaceStyle = Light; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",); PRODUCT_BUNDLE_IDENTIFIER = com.anmollimbu.unknot; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release;};
+		1746C6E2409525C3FFBB01D7 = {isa = XCConfigurationList; buildConfigurations = (B69466B536F8CE43B6356EC1, 64E1E1CBE1CA8E88EF3A838A,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		42E7EF3662A4459C9C98F897 = {isa = XCConfigurationList; buildConfigurations = (626726E60BD1215F36719A30, E7D707A26E7F7B6FF52C489C,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+	};
+	rootObject = 4DC844ABCCFC0D132D087C1C;
+}

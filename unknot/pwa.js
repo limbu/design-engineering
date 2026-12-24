@@ -8,6 +8,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 // 2. Keep the phone screen on while a session is running.
 let wakeLock = null;
 async function keepAwake(on) {
+  // In the native app, Swift does it (see ios/Unknot/WebView.swift).
+  const native = window.webkit?.messageHandlers?.keepAwake;
+  if (native) return native.postMessage(on);
   try {
     if (on && !wakeLock) {
       wakeLock = await navigator.wakeLock.request("screen");
